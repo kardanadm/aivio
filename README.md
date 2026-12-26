@@ -1,8 +1,21 @@
 # AIVIO
 
-**Personal Cinema Companion, Real Media Inspector & Transmission Deck for Android (Tablets & Phones).**
+[![Download APK](https://img.shields.io/badge/Download_APK-Latest_Release-C9A86A?style=for-the-badge&logo=android&logoColor=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases/latest)
+[![Latest Version](https://img.shields.io/github/v/release/kardanadm/aivio?include_prereleases&style=for-the-badge&color=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/kardanadm/aivio/total?style=for-the-badge&color=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases)
 
-> **Public Beta (v0.8.1)** — AIvio combines a boutique cinema library, real-time MKV/MP4 track inspection, multi-source discovery, spoiler-aware AI cinema dossiers, and a dedicated Transmission transfer manager in a single obsidian-and-champagne interface.
+**Personal Cinema Companion, Embedded P2P Player & Transmission Deck for Android (Tablets & Phones).**
+
+> **Public Beta (v0.9.0-beta5) — Clean BYO Architecture:** AIvio ships with **no pre-installed content sources, streaming addons, or bundled API keys**. Connect your own Stremio-compatible addons, self-hosted Transmission server, or AI provider key.
+
+## What's New in v0.9.0-beta5
+
+- **Embedded RAM P2P Engine:** Direct 4K HDR10 / HDR10+ playback with a pure in-RAM sliding buffer (`64 / 128 / 256 MB`) and zero disk wear.
+- **Smart Stream Mode:** Detects device hardware codecs (HEVC, AV1, HDR10+, DV) and prioritizes clean, compatible releases automatically.
+- **AI Release X-Ray:** Inspect release quality, encoding groups, and hardware compatibility right on source cards — works with your own API key or keyless **Bridge Mode**.
+- **3-Layer Subtitle Engine:** Embedded, folder, and online subtitles rendered cleanly in the bottom black bar with live **Size, Color, Backdrop, Position, and Sync** controls.
+- **One-Link Setup (`aivio://setup`):** Export and apply language, mode, buffer size, and addon setups across devices in one tap.
+
 
 ---
 
