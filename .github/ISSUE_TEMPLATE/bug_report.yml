@@ -1,0 +1,124 @@
+name: Bug Report
+description: Report a bug, UI layout quirk, playback issue, or MKV/MP4 probe failure in AIvio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **AIvio Public Beta**! Please fill out the details below so the issue can be reproduced quickly.
+        **Note:** Do not paste API keys, passwords, or private server credentials.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: AIvio Version
+      description: Version shown in the release you installed.
+      placeholder: "e.g. v0.8.1"
+      value: "v0.8.1"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device Model & Android Version
+      description: Tablet or phone model, screen orientation (landscape/portrait), and Android version.
+      placeholder: "e.g. Android tablet / phone, Android 14 (Landscape)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      description: Which part of AIvio is affected?
+      multiple: true
+      options:
+        - Library (Movies / Series)
+        - Media Info (MKV / MP4 Header Probe)
+        - Playback / External Player Launch
+        - Discover & Live Radar
+        - AI Cinema Dossier & World Reviews
+        - In-App Reader / Translation
+        - AI Guide / Bridge Mode
+        - Transfers (Transmission RPC)
+        - Settings / Add-ons / Prowlarr
+        - UI Layout / Localization
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: App Language
+      options:
+        - EN (English)
+        - TR (Turkish)
+        - RU (Russian)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: server-mode
+    attributes:
+      label: Connection Setup
+      options:
+        - Transmission server connected (HTTP Media Path configured)
+        - Transmission server connected (no HTTP Media Path)
+        - Serverless (no Transmission server)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: player
+    attributes:
+      label: External Player (if playback issue)
+      options:
+        - Not applicable
+        - Kodi
+        - VLC
+        - Nova
+        - Plex
+        - Jellyfin
+        - MX Player / System chooser
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the bug clearly, including what you expected to happen instead.
+      placeholder: "e.g. When opening Media Info on a 4K DV P8 MKV file, audio tracks appear empty..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to trigger the issue.
+      placeholder: |
+        1. Go to ...
+        2. Tap on ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra-context
+    attributes:
+      label: Extra Details (Optional)
+      description: File extension/naming pattern (for probe issues), AI provider/model used, error message, or screenshot attachment.
+      placeholder: "e.g. .mkv / .mp4 / .part file, AI provider & model, HTTP 404/503, etc. Drag & drop screenshots here if helpful."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Before Submitting
+      options:
+        - label: I removed any API keys, passwords, and private IP/credentials from my text and screenshots.
+          required: true
