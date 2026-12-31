@@ -3,7 +3,6 @@
 [![Download APK](https://img.shields.io/badge/Download_APK-Latest_Release-C9A962?style=for-the-badge&logo=android&logoColor=C9A962&labelColor=14161F)](https://github.com/kardanadm/aivio/releases/latest)
 [![Release](https://img.shields.io/github/v/release/kardanadm/aivio?include_prereleases&style=for-the-badge&label=Release&color=C9A962&labelColor=14161F)](https://github.com/kardanadm/aivio/releases)
 [![Platform](https://img.shields.io/badge/Android-8.0%2B-C9A962?style=for-the-badge&labelColor=14161F)](#platforms--editions)
-[![License](https://img.shields.io/badge/License-Apache_2.0-C9A962?style=for-the-badge&labelColor=14161F)](#disclaimer)
 
 AIvio is a cross-platform media library, discovery, and streaming client designed for **Android (Mobile & Tablet)**, **Android TV**, and an upcoming **Windows** desktop edition. It unifies self-hosted NAS archives, local/USB storage, remote Transmission management, and Stremio-compatible add-ons inside a single native interface.
 
@@ -62,6 +61,16 @@ AIvio is a cross-platform media library, discovery, and streaming client designe
 ### Transfers & Localization
 - **Dedicated Transfers Deck:** Remote Transmission RPC management (status filters, magnet/`.torrent` handling, file selection, verification, Turtle Mode, dual LAN/VPN routing) and local device downloads.
 - **Multilingual UI:** Native interface and synchronized output in **English**, **Turkish**, and **Russian** (`EN / TR / RU`).
+
+---
+
+## The Story Behind AIvio
+
+I am not a professional software developer or part of a team—just someone who has been tinkering with digital media since the early MP3 and DivX days. When AI coding tools became capable enough to turn ideas into working software, it felt like the genie was out of the bottle, so I started building the exact media app I had always wished for.
+
+My usual movie night meant juggling four separate places: reading reviews (sometimes for hours before picking a film), grabbing a link, pasting it into a remote Transmission app, waiting for it to land, and switching to a separate player—all while trying to make dual subtitles work because my wife and I speak different native languages. There may already be more mature apps that solve some of this, and existing media tools are great at what they do, but I wanted my entire routine under one roof built around my own taste and habits.
+
+**Project Status:** AIvio is completely free, with no ads, tracking, or paid tiers (any `+` or `vip` badge visible in early screenshots is just from my personal test build). The source code is currently private—I may open-source it down the road, or keep it as a personal freeware project.
 
 ---
 
