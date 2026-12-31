@@ -61,8 +61,8 @@ AIvio is a cross-platform media library, discovery, and streaming client designe
 ## Installation
 
 1. Open the [Releases](../../releases) page and download the package matching your device:
-   - **Android Mobile / Tablet:** `*-android-mobile-arm64.apk`
-   - **Android TV:** `*-android-tv-universal.apk`
+   - **Android Mobile / Tablet:** `AIvio-v*-public.apk` (`arm64-v8a`)
+   - **Android TV:** `AIvio-TV-v*-public.apk` (`arm64-v8a` / `armeabi-v7a`)
    - **Windows:** *(Coming in a future release)*
 2. Install the package on your device (allow installation from unknown sources on Android if prompted).
 3. *(Optional)* Open **Settings** to configure:
