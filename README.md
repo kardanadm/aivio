@@ -1,83 +1,84 @@
-# AIVIO
+# AIvio
 
-[![Download APK](https://img.shields.io/badge/Download_APK-Latest_Release-C9A86A?style=for-the-badge&logo=android&logoColor=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases/latest)
-[![Latest Version](https://img.shields.io/github/v/release/kardanadm/aivio?include_prereleases&style=for-the-badge&color=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/kardanadm/aivio/total?style=for-the-badge&color=C9A86A&labelColor=1A1B20)](https://github.com/kardanadm/aivio/releases)
+AIvio is a cross-platform media library, discovery, and streaming client designed for **Android (Mobile & Tablet)**, **Android TV**, and an upcoming **Windows** desktop edition. It unifies self-hosted NAS archives, local/USB storage, remote Transmission management, and Stremio-compatible add-ons inside a single native interface.
 
-**Personal Cinema Companion, Embedded P2P Player & Transmission Deck for Android (Tablets & Phones).**
+## Platforms & Editions
 
-> **Public Beta (v0.9.0-beta5) — Clean BYO Architecture:** AIvio ships with **no pre-installed content sources, streaming addons, or bundled API keys**. Connect your own Stremio-compatible addons, self-hosted Transmission server, or AI provider key.
-
-## What's New in v0.9.0-beta5
-
-- **Embedded RAM P2P Engine:** Direct 4K HDR10 / HDR10+ playback with a pure in-RAM sliding buffer (`64 / 128 / 256 MB`) and zero disk wear.
-- **Smart Stream Mode:** Detects device hardware codecs (HEVC, AV1, HDR10+, DV) and prioritizes clean, compatible releases automatically.
-- **AI Release X-Ray:** Inspect release quality, encoding groups, and hardware compatibility right on source cards — works with your own API key or keyless **Bridge Mode**.
-- **3-Layer Subtitle Engine:** Embedded, folder, and online subtitles rendered cleanly in the bottom black bar with live **Size, Color, Backdrop, Position, and Sync** controls.
-- **One-Link Setup (`aivio://setup`):** Export and apply language, mode, buffer size, and addon setups across devices in one tap.
-
+| Platform | Interface | Architecture | Status |
+| :--- | :--- | :--- | :--- |
+| **Android Mobile & Tablet** | Touch & responsive split-pane UI | `arm64-v8a` (Android 8.0+) | Release Candidate (`v1.0.0-rc2`) |
+| **Android TV** | Dedicated D-Pad & 10-foot UI | `arm64-v8a`, `armeabi-v7a` | Release Candidate (`v1.0.0-rc2`) |
+| **Windows** | Desktop client | `x64` | Planned |
 
 ---
 
 ## Screenshots
 
-| Discover & Live Radar | Cinema Library & Real Media Info |
+### Mobile & Tablet
+| Discover | Title Details & Sources |
 | :---: | :---: |
-| ![Discover](screenshots/discover.jpg) | ![Library](screenshots/library.jpg) |
+| ![Discover](docs/screenshots/mobile/discover.jpg) | ![Title Details & Sources](docs/screenshots/mobile/detail.jpg) |
 
-| AI Cinema Dossier & World Reviews | Transfers & Settings |
+| Cinema Library | Transfers & File Inspector |
 | :---: | :---: |
-| ![Dossier](screenshots/dossier.jpg) | ![Transfers](screenshots/transfers.jpg) |
+| ![Cinema Library](docs/screenshots/mobile/library.jpg) | ![Transfers & File Inspector](docs/screenshots/mobile/transfers.jpg) |
 
+| AI Cinema Guide | Settings & Release Radar |
+| :---: | :---: |
+| ![AI Cinema Guide](docs/screenshots/mobile/ai_guide.jpg) | ![Settings & Release Radar](docs/screenshots/mobile/settings.jpg) |
 ---
 
 ## Key Features
 
-### Cinema Library
-* **Automatic Movies & Series Separation:** Automatically categorizes downloaded and in-progress items into Movies and Series with season/episode badges (`S02`, `S03E04`).
-* **16:9 Widescreen Showcase:** Displays backdrop artwork, IMDb rating, runtime, genres, and stylized technical spec badges (`4K UHD`, `DV P8`, `DV P5`, `HDR10+`, `ATMOS`, `5.1`, `HEVC`).
-* **Real MKV & MP4 Header Inspection:** Reads actual container headers over HTTP Byte-Range without downloading the full file — detects true resolution, video codec, Dolby Vision profile (`P5` vs hybrid `P8 + HDR10+`), all audio tracks, and both embedded (`SRT`, `TTXT`, `ASS`, `PGS`) and external subtitle files.
-* **In-Progress Probing & Playback:** Supports Transmission's `incomplete-dir` and `.part` partial files, allowing media inspection and playback before an entire season pack finishes.
-* **Sequential Episode Prioritization:** One-tap **Prioritize Ep 1 First** and per-episode priority controls to finish episodes in natural viewing order (`E01 → E02 → ...`).
-* **Clean Docked Player Bar:** Set your default player (`Kodi`, `VLC`, `Nova`, `Plex`, `Jellyfin`, or system chooser) and launch directly with a single **Watch** button.
+### Playback Engine
+- **Hardware Video + Custom FFmpeg Audio:** Built on AndroidX Media3 (ExoPlayer) with hardware-accelerated 4K, HDR10, and Dolby Vision video decoding, paired with a self-built FFmpeg audio decoder (`AC-3`, `E-AC-3`, `TrueHD`, `DTS`, `DTS-HD`, `FLAC`, `Opus`).
+- **Dual Simultaneous Subtitles:** Displays primary and secondary subtitle tracks concurrently across embedded MKV tracks, sidecar files, and online sources, with live timing offset and typography controls.
+- **Playback Continuity:** Supports MKV chapter markers and IntroDB for recap/intro skipping, automatic next-episode queuing, and per-episode resume tracking.
+- **External Player Handoff:** Optional launch into external players (Kodi, VLC, Nova, or system chooser) alongside the built-in player.
 
-### Discover & Live Radar
-* **Multi-Source Discovery:** Browse **New & Trending**, **Torrent Radar**, **Popular**, and **Top Rated** across Cinemeta, live high-seed feeds, Prowlarr, and custom Stremio catalog add-ons.
-* **Serverless Ready:** Works out of the box even without a Transmission server — browse catalogs, read dossiers & reviews, play direct HTTP/Debrid Stremio streams, or open magnets in a local client.
+### Cinema Library & Storage
+- **Unified Media Showcase:** Organizes movies and multi-season series across NAS (HTTP/WebDAV), Transmission, and local/USB storage (SAF).
+- **Direct Container Probing:** Reads real MKV and MP4 headers over HTTP Byte-Range without downloading the full file—reporting resolution, codec, Dolby Vision profile (`P5` vs hybrid `P8 + HDR10`), grouped audio tracks, and embedded/external subtitles.
+- **In-Progress Playback & Prioritization:** Supports `.part` / incomplete-directory inspection, sequential episode prioritization (`E01 -> E02 -> ...`), and season-level watch tracking.
 
-### AI Cinema Dossier, World Reviews & Guide
-* **Spoiler-Aware AI Dossier:** Generates structured, magazine-style dossiers (Release Info, Plot Overview, Cast & Crew, Critic & Audience Reception) locked spoiler-free by default until you mark a title as **Watched**.
-* **World Reviews & In-App Reader:** Aggregates press reviews and forum discussions (Reddit, IMDb, Letterboxd, Rotten Tomatoes, custom sites) with batch AI translation and full-article in-app reading + translation.
-* **Bring Your Own AI (or Free Bridge Mode):** Supports **Gemini**, **OpenRouter**, **Groq**, **OpenAI**, **DeepSeek**, and self-hosted **Ollama / OpenAI-compatible** endpoints — plus a zero-API **Bridge Mode** that copies structured prompts for one-tap use in external AI apps.
+### Discovery, Sources & Release Radar
+- **Multi-Source Discovery:** Browse catalogs from Cinemeta, Prowlarr, and custom Stremio-compatible add-ons with structured filtering (year range, IMDb rating, runtime, genre).
+- **Universal Source Filtering:** Filter streams by resolution (`4K`, `1080p`, `720p`), dynamic range (`HDR / DV`), audio format (`Atmos / DTS`), language, file size cap, and provider, with five sorting modes.
+- **Instant P2P Streaming:** Optional embedded BitTorrent streaming engine with automatic season-pack episode selection and hot episode switching.
+- **Watchlist Release Radar:** Monitors watchlisted titles against a user-defined quality target (`1080p+`, `HDR / DV`, `4K`, `4K + HDR`, `BluRay / BDRip`, `REMUX`), displaying poster badges and optional periodic background notifications once a qualifying release is detected.
 
-### Dedicated Transfers Deck
-* Full **Transmission RPC** management separated cleanly from the cinema showcase: status filters (`All`, `Downloading`, `Seeding`, `Paused`, `Error`), sorting, `+ Magnet` / `.torrent` intent handling, file selection, verification, speed/peer telemetry, Turtle Mode, and dual LAN/VPN fallback routing.
+### AI Dossier & World Reviews
+- **Spoiler-Aware Dossiers:** Generates structured production, cast, and reception overviews locked spoiler-free until a title is marked as watched.
+- **World Reviews:** Aggregates press and community reviews with optional in-app reading and batch translation.
+- **Bring Your Own AI:** Supports Gemini, OpenRouter, Groq, OpenAI, DeepSeek, and self-hosted Ollama / OpenAI-compatible endpoints, plus a zero-API Bridge Mode.
 
-### Multilingual Interface
-* Full native UI and synchronized AI output in **English**, **Turkish**, and **Russian** (`EN / TR / RU`).
+### Transfers & Localization
+- **Dedicated Transfers Deck:** Remote Transmission RPC management (status filters, magnet/`.torrent` handling, file selection, verification, Turtle Mode, dual LAN/VPN routing) and local device downloads.
+- **Multilingual UI:** Native interface and synchronized output in **English**, **Turkish**, and **Russian** (`EN / TR / RU`).
 
 ---
 
 ## Installation
 
-1. Download the latest `.apk` from the [**Releases**](../../releases) page.
-2. Open the APK on your Android tablet or phone (Android 8.0 / API 26 or higher) and allow installation from unknown sources if prompted.
+1. Open the [Releases](../../releases) page and download the package matching your device:
+   - **Android Mobile / Tablet:** `*-android-mobile-arm64.apk`
+   - **Android TV:** `*-android-tv-universal.apk`
+   - **Windows:** *(Coming in a future release)*
+2. Install the package on your device (allow installation from unknown sources on Android if prompted).
 3. *(Optional)* Open **Settings** to configure:
-   * **Server:** Add your Transmission RPC address and optional HTTP media base URL for direct playback & real header probing.
-   * **AI & Language:** Choose your interface language and enter a free API key (e.g., Gemini, Groq, OpenRouter) or use Bridge Mode without an API key.
-   * **Add-ons:** Add Stremio stream/catalog add-ons or connect Prowlarr.
+   - **Server / Storage:** Add a Transmission RPC + HTTP media server and/or grant access to a local/USB media folder.
+   - **Add-ons:** Add Stremio-compatible stream/catalog add-ons or connect a Prowlarr instance.
+   - **AI & Language:** Select the interface language and configure an optional AI provider API key.
+   - **Release Radar:** Choose a target release quality tier and optional background check schedule.
 
 ---
 
-## Public Beta & Feedback
+## Feedback & Bug Reports
 
-AIvio is currently in **Public Beta**. Community feedback helps refine device compatibility, container probing edge cases, and tablet/phone layouts.
-
-* Found a bug or an MKV/MP4 file that did not probe correctly? Open a [**Bug Report**](../../issues/new).
-* Have a feature idea or UX suggestion? Start an [**Issue**](../../issues) with your device model and Android version.
+Report playback, container probing, or device-specific issues via [Issues](../../issues). Please include your device model, OS version, and edition (`Mobile`, `Android TV`, or `Windows`).
 
 ---
 
 ## Disclaimer
 
-AIvio is a personal media library interface, metadata viewer, and remote Transmission client. It does **not** host, store, index, or distribute any copyrighted media files. Users are solely responsible for the servers, add-ons, and content they connect to the application.
+AIvio is a personal media library interface, playback client, and remote Transmission controller. It **does not** host, store, index, or distribute any copyrighted media files. Users are solely responsible for the servers, add-ons, and content they connect to the application.
