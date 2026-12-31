@@ -1,6 +1,13 @@
 # AIvio
 
+[![Download APK](https://img.shields.io/badge/Download_APK-Latest_Release-C9A962?style=for-the-badge&logo=android&logoColor=C9A962&labelColor=14161F)](https://github.com/kardanadm/aivio/releases/latest)
+[![Release](https://img.shields.io/github/v/release/kardanadm/aivio?include_prereleases&style=for-the-badge&label=Release&color=C9A962&labelColor=14161F)](https://github.com/kardanadm/aivio/releases)
+[![Platform](https://img.shields.io/badge/Android-8.0%2B-C9A962?style=for-the-badge&labelColor=14161F)](#platforms--editions)
+[![License](https://img.shields.io/badge/License-Apache_2.0-C9A962?style=for-the-badge&labelColor=14161F)](#disclaimer)
+
 AIvio is a cross-platform media library, discovery, and streaming client designed for **Android (Mobile & Tablet)**, **Android TV**, and an upcoming **Windows** desktop edition. It unifies self-hosted NAS archives, local/USB storage, remote Transmission management, and Stremio-compatible add-ons inside a single native interface.
+
+> **Clean BYO Architecture:** AIvio ships with no pre-installed content sources, streaming add-ons, or bundled API keys. Connect your own local/USB storage, self-hosted NAS / Transmission server, Stremio-compatible add-ons, or AI provider key.
 
 ## Platforms & Editions
 
